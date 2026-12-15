@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Internal status page: reachable only by direct URL, never indexed. -->
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>LikaVal: SEO/SEM status</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf8f5; --card: #ffffff; --ink: #2b2b2b; --muted: #6b6b6b; --line: #e7e2dc;
+      --ok: #2e7d4f; --ok-bg: #e6f4ec; --warn: #9a6400; --warn-bg: #fdf3dc;
+      --bad: #b3261e; --bad-bg: #fbe7e5; --info: #2f5d8a; --info-bg: #e7eff8; --accent: #8b5a3c;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 Roboto, system-ui, sans-serif; }
+    main { max-width: 980px; margin: 0 auto; padding: 32px 16px 64px; }
+    h1, h2, h3 { font-family: Oswald, sans-serif; font-weight: 500; line-height: 1.25; }
+    h1 { font-size: 2rem; margin: 0 0 4px; }
+    h2 { font-size: 1.45rem; margin: 48px 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--line); }
+    h3 { font-size: 1.1rem; margin: 24px 0 8px; }
+    .sub { color: var(--muted); margin: 0 0 24px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; margin: 12px 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+    .tile { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+    .tile b { display: block; font-family: Oswald, sans-serif; font-weight: 500; font-size: 1.05rem; }
+    .tile span { color: var(--muted); font-size: .9rem; }
+    .pill { display: inline-block; font-size: .78rem; font-weight: 700; padding: 2px 9px; border-radius: 99px; margin-bottom: 6px; }
+    .ok { color: var(--ok); background: var(--ok-bg); }
+    .warn { color: var(--warn); background: var(--warn-bg); }
+    .bad { color: var(--bad); background: var(--bad-bg); }
+    .info { color: var(--info); background: var(--info-bg); }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: .95rem; }
+    th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: #f3efe9; font-weight: 500; }
+    tr:last-child td { border-bottom: 0; }
+    .scroll { overflow-x: auto; }
+    .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    code { background: #f1ece5; padding: 1px 5px; border-radius: 4px; font-size: .88em; }
+    ol li, ul li { margin: 4px 0; }
+    .note { border-left: 4px solid var(--accent); }
+    footer { margin-top: 56px; color: var(--muted); font-size: .85rem; }
+  </style>
+</head>
+<body>
+<main>
+
+  <h1>LikaVal: SEO / SEM status and recommendations</h1>
+  <p class="sub">Updated 15 December 2026 · internal page, not linked or indexed</p>
+
+  <div class="card note">
+    <b>Bottom line.</b> The website's tracking and technical SEO are fixed and live. The blockers now are
+    outside the code: Google Ads is paused until advertiser verification, the Business Profile is
+    unverified, and Etsy converts 0.3% of visits. Fix Etsy shipping and listings before paying for US traffic.
+  </div>
+
+  <h2>Status at a glance</h2>
+  <div class="grid">
+    <div class="tile"><span class="pill ok">Fixed</span><b>Conversion tracking</b><span>GA4, Google Ads and Meta Pixel on all 29 pages</span></div>
+    <div class="tile"><span class="pill ok">Fixed</span><b>Sitemap</b><span>Rebuilt on every publish: 25 URLs (was 14, 1 of 7 products)</span></div>
+    <div class="tile"><span class="pill ok">Fixed</span><b>Etsy links</b><span>Products link to their own listing; EN pages get "Buy on Etsy"</span></div>
+    <div class="tile"><span class="pill ok">Good</span><b>Speed</b><span>Mobile 95–99, desktop 90 (PageSpeed)</span></div>
+    <div class="tile"><span class="pill warn">Partly fixed</span><b>Merchant Center</b><span>Owl mug price fixed; horse missing shipping info and weight</span></div>
+    <div class="tile"><span class="pill bad">Blocked</span><b>Google Ads</b><span>Account paused until advertiser verification</span></div>
+    <div class="tile"><span class="pill bad">Open</span><b>Business Profile</b><span>"Soul ceramics Lika Val" not verified: not on Maps</span></div>
+    <div class="tile"><span class="pill warn">Unknown owner</span><b>Search Console</b><span>Site verified, but the owning account is unknown</span></div>
+    <div class="tile"><span class="pill bad">Weak</span><b>Etsy conversion</b><span>0.3% of visits buy; $45 shipping, 10–30 days to the US</span></div>
+    <div class="tile"><span class="pill info">Not started</span><b>Hebrew market</b><span><code>/he/</code> only redirects to Russian</span></div>
+  </div>
+
+  <h2>What was changed on the site</h2>
+  <div class="scroll"><table>
+    <tr><th>Change</th><th>Why it mattered</th></tr>
+    <tr><td>One tracking file loaded on every page (GA4, Google Ads, Meta Pixel)</td>
+        <td>The Google Ads conversion snippet ran before the tag existed, so <b>no conversion was ever recorded</b>. GA4 was on 1 of 29 pages. There was no Meta Pixel.</td></tr>
+    <tr><td>Conversions fire on WhatsApp and phone clicks</td>
+        <td>The old setup counted a product <i>view</i> as a conversion, which would have taught ad bidding to chase browsers instead of buyers.</td></tr>
+    <tr><td>New Meta Pixel "LikaVal website", linked to the ad account</td>
+        <td>Facebook/Instagram campaigns had no way to see who got in touch. They now get a <code>Contact</code> event.</td></tr>
+    <tr><td>Google Ads conversion renamed "WhatsApp/phone click"</td>
+        <td>The name now says what it counts.</td></tr>
+    <tr><td>Sitemap generated from the pages on each publish</td>
+        <td>The hand-written June sitemap listed 1 of 7 products.</td></tr>
+    <tr><td>Owl mug product data (JSON-LD) repaired</td>
+        <td>An old template bug made it unreadable, so Google saw no price and Merchant Center disapproved it.</td></tr>
+    <tr><td>Clean titles and descriptions in search results</td>
+        <td>Emoji and words cut in half showed in Google snippets.</td></tr>
+    <tr><td>Canonical and language (hreflang) links on the homepages</td>
+        <td>Tells Google which Russian and English pages belong together.</td></tr>
+    <tr><td>Redirect pages no longer count visits; duplicate shop pages hidden from search</td>
+        <td>Every visit to the root address was counted twice; <code>shop.html</code> duplicated the catalog.</td></tr>
+    <tr><td>Product pages link to their exact Etsy listing; "Buy on Etsy" first on EN pages</td>
+        <td>English pages offered only email, so buyers abroad had no way to pay.</td></tr>
+    <tr><td>Etsy and Facebook declared as the same business (<code>sameAs</code>); Etsy clicks measured</td>
+        <td>Helps Google connect the site and the shop; shows how many visitors go on to Etsy.</td></tr>
+  </table></div>
+
+  <h2>Website audit (public data)</h2>
+  <div class="scroll"><table>
+    <tr><th>Check</th><th>Result</th></tr>
+    <tr><td>Speed</td><td class="num">Mobile 95–99 · desktop 90 · main content visible in 1.7 s on mobile</td></tr>
+    <tr><td>Analytics and ads tags</td><td>GA4, Google Ads and Meta Pixel all confirmed live in a real-browser test</td></tr>
+    <tr><td>Ways to get in touch</td><td>WhatsApp (18 pages), phone (6 pages). No contact form, deliberately: WhatsApp is the lead path and is tracked.</td></tr>
+    <tr><td>Structured data</td><td>LocalBusiness, Course (workshops), Product (with price; SKU and URL on pages generated from now on), return policy</td></tr>
+    <tr><td>Image alt text</td><td>Present on every image</td></tr>
+  </table></div>
+
+  <h2>Open tasks</h2>
+  <div class="scroll"><table>
+    <tr><th>Task</th><th>Who</th><th>Priority</th></tr>
+    <tr><td>Complete Google Ads advertiser verification (ID documents)</td><td>Account owner</td><td><span class="pill bad">High</span></td></tr>
+    <tr><td>Verify the Business Profile "Soul ceramics Lika Val"</td><td>Lika</td><td><span class="pill bad">High</span></td></tr>
+    <tr><td>Set shipping services in Merchant Center account settings (fixes the horse and future products)</td><td>Account owner</td><td><span class="pill warn">Medium</span></td></tr>
+    <tr><td>Find who owns Search Console for likaval.com; submit the new <code>sitemap.xml</code></td><td>Account owner</td><td><span class="pill warn">Medium</span></td></tr>
+    <tr><td>Link the Google Ads account to the agency manager account (waiting for the passkey to activate)</td><td>Agency</td><td><span class="pill warn">Medium</span></td></tr>
+    <tr><td>Add the 4 Etsy-only items (reindeer mug, fig-leaf bowl, olive dish, key holder) to the site</td><td>Lika, via the usual pipeline</td><td><span class="pill info">Low</span></td></tr>
+  </table></div>
+
+  <h2>SEO recommendations</h2>
+  <ol>
+    <li><b>Verify the Business Profile.</b> It's the largest local-search gap: the studio does not appear on Maps for searches like "керамика Петах-Тиква" or "סדנת קרמיקה פתח תקווה".</li>
+    <li><b>Build a Hebrew workshops page.</b> <code>/he/</code> only redirects to Russian, so the Hebrew-speaking local market is untouched. One page for workshops in Petah Tikva, written in Lika's voice, is the best first step.</li>
+    <li><b>Say what each product is in its Russian title.</b> Titles like "Маленький пингвинчик, который искал своё…" don't tell Google it's a ceramic figurine. Leading with the item ("Керамическая фигурка пингвина ручной работы") ranks better. The pipeline already produces such titles; using them for the page title is a small change once Lika agrees.</li>
+    <li><b>Ask workshop guests for Google reviews</b> once the profile is verified. Reviews drive Maps ranking.</li>
+  </ol>
+
+  <h2>Advertising recommendations</h2>
+  <h3>Google Ads (Israel)</h3>
+  <ul>
+    <li>Start with a <b>Search campaign for workshops</b>, in Russian and Hebrew, around Petah Tikva (about 15 km), landing on the workshop pages. They're strong landing pages, and the conversion (WhatsApp click) is now tracked.</li>
+    <li>Products sell for 105–350 ₪, which leaves little room for Shopping ads. Use Google for workshops and Meta for products.</li>
+    <li>Nothing can run until advertiser verification is done.</li>
+  </ul>
+  <h3>Meta (Facebook / Instagram)</h3>
+  <ul>
+    <li>Campaigns can now optimize for the <code>Contact</code> event (WhatsApp/phone click). Switch the goal once a few dozen events have come in.</li>
+    <li>Use the Pixel's site visitors for retargeting: people who viewed a workshop page but didn't write.</li>
+  </ul>
+
+  <h2>Etsy: LVSoulCeramics</h2>
+  <div class="grid">
+    <div class="tile"><span class="pill info">All time</span><b class="num">1,938 visits</b><span>5 orders · $338 revenue</span></div>
+    <div class="tile"><span class="pill bad">Conversion</span><b class="num">0.3%</b><span>Too low for paid traffic to pay off</span></div>
+    <div class="tile"><span class="pill warn">Trust</span><b class="num">1 review</b><span>221 favorites · 10 followers</span></div>
+    <div class="tile"><span class="pill info">Traffic</span><b class="num">Pinterest 21%</b><span>Etsy search only 11% of visits</span></div>
+  </div>
+
+  <h3>What sells</h3>
+  <p>Wall panels and key holders: 543–677 views, 37–68 favorites each, and 3 of the 5 sales. Two key-holder listings that
+     expired still drew 347 and 208 views. The figurines and mugs listed now get 75 views or fewer.</p>
+
+  <h3>Problems for buyers in the US</h3>
+  <div class="scroll"><table>
+    <tr><th>Problem</th><th>Effect</th></tr>
+    <tr><td>Shipping $45, 10–30 business days</td><td>The horse costs a US buyer about <b>$211</b> and up to 6 weeks of waiting. Etsy also ranks free US shipping higher in US search.</td></tr>
+    <tr><td>Prices differ between the site and Etsy</td><td>The site shows the horse at 350 ₪ (about $95); Etsy shows $140, or $165.90 in the US.</td></tr>
+    <tr><td>Most items exist once</td><td>Each sale ends the listing and its search history; ads stop working when the item sells.</td></tr>
+    <tr><td>Long comma-separated titles</td><td>Etsy now favors short, clear titles.</td></tr>
+    <tr><td>Weak or unused tags</td><td>Tags such as "housewarming gift ny" and "israeli artist craft" bring little search traffic.</td></tr>
+  </table></div>
+
+  <h3>Etsy recommendations</h3>
+  <ol>
+    <li><b>Renew the two expired key-holder listings</b> ($0.20 each) and make more wall panels and key holders: that's where demand already is.</li>
+    <li><b>Offer made-to-order versions of bestsellers</b> ("each piece slightly unique") so a sale doesn't end the listing.</li>
+    <li><b>Free US shipping</b>, with shipping built into the price and a tracked service of about 1–2 weeks.</li>
+    <li><b>Short titles that lead with the key phrase</b>, e.g. "Ceramic Horse Figurine with Daisies – Handmade Folk Art Sculpture"; use all 13 tags as multi-word phrases; fill in every attribute (color, material, occasion, holiday).</li>
+    <li><b>Ask every buyer for a review</b> after delivery.</li>
+    <li><b>Show the same prices</b> on the English site as on Etsy, in US dollars.</li>
+  </ol>
+
+  <h2>Plan for US sales (English, Google Ads later)</h2>
+  <ol>
+    <li><b>Fix Etsy first</b> (shipping, titles and tags, renewals, reviews).</li>
+    <li><b>Turn on Etsy Offsite Ads.</b> Etsy places the ads on Google, Meta and Pinterest and takes about a 15% fee only when an item sells. It's the safest test of US demand, and it tracks sales, which we can't do on Etsy ourselves.</li>
+    <li><b>Grow Pinterest:</b> regular pins of wall panels and key holders, then a few promoted pins.</li>
+    <li><b>Then Google Ads for the US</b>, sending traffic to the English product pages and counting the "Buy on Etsy" click as the conversion.</li>
+  </ol>
+  <div class="card note">
+    <b>Why not Google Ads now:</b> at 0.3% conversion one sale needs about 330 clicks. At typical prices per click
+    that is likely more than the item itself costs (real prices per click still to be checked in Keyword Planner).
+    Paid US traffic makes sense once Etsy converts around 1.5–2%.
+  </div>
+
+  <footer>Prepared by Vastama Ltd. Not linked from the site and marked noindex.</footer>
+</main>
+</body>
+</html>
