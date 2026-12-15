@@ -257,14 +257,7 @@ class GitHubConnector(BaseConnector):
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="stylesheet" href="/assets/css/main.css">
-  <!-- Event snippet for Page view conversion page -->
-  <script>
-    gtag('event', 'conversion', {{
-        'send_to': 'AW-17964316904/HNvQCOGA1rccEOjxhvZC',
-        'value': 1.0,
-        'currency': 'ILS'
-    }});
-  </script>
+  <script src="/assets/js/tracking.js" async></script>
 </head>
 <body>
   <header class="site-header">
@@ -358,14 +351,6 @@ class GitHubConnector(BaseConnector):
     <p class="footer-bottom">&copy; {site_name} · <a href="mailto:info@likaval.com" style="color:inherit">info@likaval.com</a></p>
   </footer>
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17964316904"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){{dataLayer.push(arguments);}}
-    gtag('js', new Date());
-    gtag('config', 'AW-17964316904');
-  </script>
 
   <script>
     // Thumbnail gallery switcher
@@ -473,6 +458,7 @@ class GitHubConnector(BaseConnector):
   <link rel="alternate" hreflang="{_cat_alt_lang}" href="{_cat_alt_url}">
   <link rel="alternate" hreflang="x-default" href="{SITE_BASE}/ru/catalog.html">
   <link rel="stylesheet" href="/assets/css/main.css">
+  <script src="/assets/js/tracking.js" async></script>
 </head>
 <body>
   <header class="site-header">
