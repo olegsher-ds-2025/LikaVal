@@ -41,6 +41,9 @@
     code { background: #f1ece5; padding: 1px 5px; border-radius: 4px; font-size: .88em; }
     ol li, ul li { margin: 4px 0; }
     .note { border-left: 4px solid var(--accent); }
+    .checklist td:first-child { width: 32px; }
+    .checklist input { width: 18px; height: 18px; accent-color: var(--accent); }
+    .checklist label { cursor: pointer; }
     footer { margin-top: 56px; color: var(--muted); font-size: .85rem; }
   </style>
 </head>
@@ -67,8 +70,39 @@
     <div class="tile"><span class="pill bad">Open</span><b>Business Profile</b><span>"Soul ceramics Lika Val" not verified: not on Maps</span></div>
     <div class="tile"><span class="pill warn">Unknown owner</span><b>Search Console</b><span>Site verified, but the owning account is unknown</span></div>
     <div class="tile"><span class="pill bad">Weak</span><b>Etsy conversion</b><span>0.3% of visits buy; $45 shipping, 10–30 days to the US</span></div>
+    <div class="tile"><span class="pill warn">Needs work</span><b>Facebook page</b><span>Wrong category, almost no organic reach; ads bring chats at 2–3 ₪</span></div>
     <div class="tile"><span class="pill info">Not started</span><b>Hebrew market</b><span><code>/he/</code> only redirects to Russian</span></div>
   </div>
+
+  <h2>Checklist</h2>
+  <p class="sub">Ordered by priority. Ticks are saved in your own browser only.</p>
+  <div class="scroll"><table class="checklist">
+    <tr><th></th><th>Task</th><th>Area</th><th>Who</th><th>Priority</th></tr>
+    <tr><td><input type="checkbox" id="t1" aria-label="Done"></td><td><label for="t1">Complete Google Ads advertiser verification (ID documents)</label></td><td>Google Ads</td><td>Account owner</td><td><span class="pill bad">High</span></td></tr>
+    <tr><td><input type="checkbox" id="t2" aria-label="Done"></td><td><label for="t2">Verify the Business Profile “Soul ceramics Lika Val”</label></td><td>Google</td><td>Lika</td><td><span class="pill bad">High</span></td></tr>
+    <tr><td><input type="checkbox" id="t3" aria-label="Done"></td><td><label for="t3">Change the Facebook page category from “Community center” to Art school / Pottery studio / Arts &amp; crafts</label></td><td>Facebook</td><td>Lika</td><td><span class="pill bad">High</span></td></tr>
+    <tr><td><input type="checkbox" id="t4" aria-label="Done"></td><td><label for="t4">Etsy: free US shipping with a tracked 1–2 week service, cost built into the price</label></td><td>Etsy</td><td>Lika</td><td><span class="pill bad">High</span></td></tr>
+    <tr><td><input type="checkbox" id="t5" aria-label="Done"></td><td><label for="t5">Etsy: renew the 2 expired key-holder listings; make more wall panels and key holders</label></td><td>Etsy</td><td>Lika</td><td><span class="pill bad">High</span></td></tr>
+    <tr><td><input type="checkbox" id="t6" aria-label="Done"></td><td><label for="t6">Note which chats (WhatsApp/Messenger) became bookings, in a simple sheet</label></td><td>Measurement</td><td>Lika</td><td><span class="pill bad">High</span></td></tr>
+    <tr><td><input type="checkbox" id="t7" aria-label="Done"></td><td><label for="t7">Use one business name on Facebook, the Business Profile and the site</label></td><td>Local SEO</td><td>Lika + agency</td><td><span class="pill warn">Medium</span></td></tr>
+    <tr><td><input type="checkbox" id="t8" aria-label="Done"></td><td><label for="t8">Set shipping services in Merchant Center account settings (fixes the horse and future products)</label></td><td>Merchant Center</td><td>Account owner</td><td><span class="pill warn">Medium</span></td></tr>
+    <tr><td><input type="checkbox" id="t9" aria-label="Done"></td><td><label for="t9">Find the Search Console owner for likaval.com; submit <code>sitemap.xml</code></label></td><td>Google</td><td>Account owner</td><td><span class="pill warn">Medium</span></td></tr>
+    <tr><td><input type="checkbox" id="t10" aria-label="Done"></td><td><label for="t10">Etsy: short titles, all 13 tags, all attributes for the 6 active listings</label></td><td>Etsy</td><td>Agency drafts, Lika approves</td><td><span class="pill warn">Medium</span></td></tr>
+    <tr><td><input type="checkbox" id="t11" aria-label="Done"></td><td><label for="t11">English site pages show the same USD prices as Etsy</label></td><td>Site</td><td>Agency</td><td><span class="pill warn">Medium</span></td></tr>
+    <tr><td><input type="checkbox" id="t12" aria-label="Done"></td><td><label for="t12">Facebook: run the December creative longer as click-to-WhatsApp ads; add an Ads Manager campaign that optimizes for the Pixel <code>Contact</code> event</label></td><td>Facebook ads</td><td>Agency</td><td><span class="pill warn">Medium</span></td></tr>
+    <tr><td><input type="checkbox" id="t13" aria-label="Done"></td><td><label for="t13">Publish or delete the 3 unpublished drafts in Ads Manager</label></td><td>Facebook ads</td><td>Agency</td><td><span class="pill warn">Medium</span></td></tr>
+    <tr><td><input type="checkbox" id="t14" aria-label="Done"></td><td><label for="t14">Show <code>info@likaval.com</code> on the Facebook page instead of the personal Gmail</label></td><td>Facebook</td><td>Lika</td><td><span class="pill warn">Medium</span></td></tr>
+    <tr><td><input type="checkbox" id="t15" aria-label="Done"></td><td><label for="t15">Link the Google Ads account to the agency manager account (passkey must activate first)</label></td><td>Google Ads</td><td>Agency</td><td><span class="pill warn">Medium</span></td></tr>
+    <tr><td><input type="checkbox" id="t16" aria-label="Done"></td><td><label for="t16">Decide on Etsy Offsite Ads (about 15% fee, charged only on sales)</label></td><td>Etsy</td><td>Account owner</td><td><span class="pill warn">Medium</span></td></tr>
+    <tr><td><input type="checkbox" id="t17" aria-label="Done"></td><td><label for="t17">Hebrew workshops page on the site</label></td><td>Site</td><td>Agency drafts, Lika approves</td><td><span class="pill info">Low</span></td></tr>
+    <tr><td><input type="checkbox" id="t18" aria-label="Done"></td><td><label for="t18">Russian product titles start with what the item is</label></td><td>Site</td><td>Lika decides</td><td><span class="pill info">Low</span></td></tr>
+    <tr><td><input type="checkbox" id="t19" aria-label="Done"></td><td><label for="t19">Add the 4 Etsy-only items (reindeer mug, fig-leaf bowl, olive dish, key holder) to the site</label></td><td>Site</td><td>Lika</td><td><span class="pill info">Low</span></td></tr>
+    <tr><td><input type="checkbox" id="t20" aria-label="Done"></td><td><label for="t20">Ask every workshop guest and buyer for a review (Google, Facebook, Etsy)</label></td><td>Reviews</td><td>Lika</td><td><span class="pill info">Low</span></td></tr>
+    <tr><td><input type="checkbox" id="t21" aria-label="Done"></td><td><label for="t21">Add a Hebrew line to the Facebook intro; test a Hebrew ad in Petah Tikva</label></td><td>Facebook</td><td>Agency</td><td><span class="pill info">Low</span></td></tr>
+    <tr><td><input type="checkbox" id="t22" aria-label="Done"></td><td><label for="t22">Retargeting: page engagers, video viewers, workshop-page visitors; event ads for Hanukkah, Purim, Pesach</label></td><td>Facebook ads</td><td>Agency</td><td><span class="pill info">Low</span></td></tr>
+    <tr><td><input type="checkbox" id="t23" aria-label="Done"></td><td><label for="t23">Pinterest: regular pins of wall panels and key holders, then a few promoted pins</label></td><td>Pinterest</td><td>Lika + agency</td><td><span class="pill info">Low</span></td></tr>
+    <tr><td><input type="checkbox" id="t24" aria-label="Done"></td><td><label for="t24">Google Ads for the US, once Etsy converts around 1.5–2%</label></td><td>Google Ads</td><td>Agency</td><td><span class="pill info">Low</span></td></tr>
+  </table></div>
 
   <h2>What was changed on the site</h2>
   <div class="scroll"><table>
@@ -105,17 +139,6 @@
     <tr><td>Ways to get in touch</td><td>WhatsApp (18 pages), phone (6 pages). No contact form, deliberately: WhatsApp is the lead path and is tracked.</td></tr>
     <tr><td>Structured data</td><td>LocalBusiness, Course (workshops), Product (with price; SKU and URL on pages generated from now on), return policy</td></tr>
     <tr><td>Image alt text</td><td>Present on every image</td></tr>
-  </table></div>
-
-  <h2>Open tasks</h2>
-  <div class="scroll"><table>
-    <tr><th>Task</th><th>Who</th><th>Priority</th></tr>
-    <tr><td>Complete Google Ads advertiser verification (ID documents)</td><td>Account owner</td><td><span class="pill bad">High</span></td></tr>
-    <tr><td>Verify the Business Profile "Soul ceramics Lika Val"</td><td>Lika</td><td><span class="pill bad">High</span></td></tr>
-    <tr><td>Set shipping services in Merchant Center account settings (fixes the horse and future products)</td><td>Account owner</td><td><span class="pill warn">Medium</span></td></tr>
-    <tr><td>Find who owns Search Console for likaval.com; submit the new <code>sitemap.xml</code></td><td>Account owner</td><td><span class="pill warn">Medium</span></td></tr>
-    <tr><td>Link the Google Ads account to the agency manager account (waiting for the passkey to activate)</td><td>Agency</td><td><span class="pill warn">Medium</span></td></tr>
-    <tr><td>Add the 4 Etsy-only items (reindeer mug, fig-leaf bowl, olive dish, key holder) to the site</td><td>Lika, via the usual pipeline</td><td><span class="pill info">Low</span></td></tr>
   </table></div>
 
   <h2>SEO recommendations</h2>
@@ -171,6 +194,49 @@
     <li><b>Show the same prices</b> on the English site as on Etsy, in US dollars.</li>
   </ol>
 
+  <h2>Facebook: Soul Ceramics page</h2>
+  <div class="grid">
+    <div class="tile"><span class="pill info">Followers</span><b class="num">190</b><span>+8 in the last 30 days</span></div>
+    <div class="tile"><span class="pill info">Last 30 days</span><b class="num">6.9k views</b><span>3.1k people · 153 page visits · 72 link clicks</span></div>
+    <div class="tile"><span class="pill warn">Organic reach</span><b class="num">0–14 / day</b><span>Before the 28 Nov ads; 300–880 a day during ads</span></div>
+    <div class="tile"><span class="pill ok">Ads 2026</span><b class="num">~430 ₪</b><span>~75 chats + 107 event RSVPs</span></div>
+  </div>
+
+  <h3>What works</h3>
+  <ul>
+    <li>Website, WhatsApp, phone, Instagram, address and opening hours are filled in; the page has a clean username.</li>
+    <li>Ads bring chats more cheaply over time:</li>
+  </ul>
+  <div class="scroll"><table>
+    <tr><th>Campaign (2026)</th><th>Result</th><th>Cost per result</th><th>Spend</th></tr>
+    <tr><td>December post “Говорите, ВСЁ ЗАДОЛБАЛО?!”</td><td class="num">25 chats</td><td class="num"><b>2.22 ₪</b></td><td class="num">55 ₪</td></tr>
+    <tr><td>December post (earlier run)</td><td class="num">12 chats</td><td class="num">3.31 ₪</td><td class="num">40 ₪</td></tr>
+    <tr><td>Rosh Hashana event</td><td class="num">107 RSVPs</td><td class="num">0.65 ₪</td><td class="num">70 ₪</td></tr>
+    <tr><td>June–July boosts (4)</td><td class="num">6–12 chats each</td><td class="num">5.71–10.47 ₪</td><td class="num">63–77 ₪ each</td></tr>
+  </table></div>
+
+  <h3>Problems</h3>
+  <div class="scroll"><table>
+    <tr><th>Area</th><th>Problem</th><th>Fix</th></tr>
+    <tr><td>Category</td><td>“Community center” is wrong; it decides which searches and suggestions show the page</td><td>Art school / Pottery studio / Arts &amp; crafts</td></tr>
+    <tr><td>Name</td><td>“Душевная Керамика, Мастерклассы и Кружок лепки Петах Тиква” differs from the site and the Business Profile; Google local ranking relies on one consistent name</td><td>One name everywhere</td></tr>
+    <tr><td>Organic reach</td><td>Almost zero without ads</td><td>Regular posts; Reels reach furthest</td></tr>
+    <tr><td>Reviews</td><td>3 recommendations</td><td>Ask workshop guests</td></tr>
+    <tr><td>Language</td><td>Russian only</td><td>A Hebrew line in the intro, then a Hebrew ad test</td></tr>
+    <tr><td>Email</td><td>Personal Gmail on the page, <code>info@likaval.com</code> on the site</td><td>Use <code>info@likaval.com</code></td></tr>
+    <tr><td>Measurement</td><td>Ads count “chat started”, not bookings</td><td>Note which chats became bookings to know the real cost per student</td></tr>
+    <tr><td>Drafts</td><td>3 unpublished ad drafts in Ads Manager</td><td>Publish or delete</td></tr>
+  </table></div>
+
+  <h3>Facebook ads plan</h3>
+  <ol>
+    <li>Keep click-to-WhatsApp/Messenger ads with creatives like the December post; run winners for weeks, not short boosts.</li>
+    <li>Run campaigns from Ads Manager to the workshop pages, optimizing for the Pixel <code>Contact</code> event.</li>
+    <li>Retarget page engagers, video viewers and site visitors who saw a workshop page but didn't write.</li>
+    <li>Test the same creative in Hebrew for Petah Tikva.</li>
+    <li>Repeat event ads for holidays (Hanukkah, Purim, Pesach); the Rosh Hashana event cost 0.65 ₪ per RSVP.</li>
+  </ol>
+
   <h2>Plan for US sales (English, Google Ads later)</h2>
   <ol>
     <li><b>Fix Etsy first</b> (shipping, titles and tags, renewals, reviews).</li>
@@ -186,5 +252,15 @@
 
   <footer>Prepared by Vastama Ltd. Not linked from the site and marked noindex.</footer>
 </main>
+<script>
+  // Ticks are a per-viewer convenience; the page works the same without storage.
+  document.querySelectorAll('.checklist input[type=checkbox]').forEach(function (box) {
+    var key = 'likaval-status-' + box.id;
+    try { box.checked = localStorage.getItem(key) === '1'; } catch (e) {}
+    box.addEventListener('change', function () {
+      try { localStorage.setItem(key, box.checked ? '1' : '0'); } catch (e) {}
+    });
+  });
+</script>
 </body>
 </html>
