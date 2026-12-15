@@ -7,12 +7,14 @@ then deploys the frontend/ subdirectory to the gh-pages branch root via
 
 import json
 import logging
+import re
 import shutil
 from html import escape
 from pathlib import Path
 
 import git
 
+from backend.generate_sitemap import build_sitemap
 from backend.src.config import CONFIG
 from backend.src.connectors.base import BaseConnector
 
@@ -21,8 +23,24 @@ logger = logging.getLogger(__name__)
 SITE_BASE = "https://www.likaval.com"
 
 
+_EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]")
+
+
+def _plain(text: str) -> str:
+    """Emoji-free, single-line text; emoji and line breaks render badly in search snippets."""
+    return re.sub(r"\s+", " ", _EMOJI.sub("", text)).strip()
+
+
+def _meta_desc(text: str, max_chars: int = 155) -> str:
+    text = _plain(text)
+    if len(text) <= max_chars:
+        return text
+    return text[:max_chars].rsplit(" ", 1)[0].rstrip(".,;:—–") + "…"
+
+
 def _seo_title(title: str, max_chars: int = 48) -> str:
     """Truncate a long product title to fit within Google's ~60-char display limit."""
+    title = _plain(title)
     if len(title) <= max_chars:
         return title
     return title[:max_chars].rsplit(" ", 1)[0].rstrip(".,;:—–") + "…"
@@ -40,6 +58,7 @@ class GitHubConnector(BaseConnector):
         self._render_product_page(folder, product)
         self._update_catalog_page()
         self._update_ru_homepage()
+        build_sitemap(self._frontend_dir)
         self._git_push()
         return True
 
@@ -131,7 +150,7 @@ class GitHubConnector(BaseConnector):
                 site_name      = "LikaVal Ceramics"
                 _short         = _seo_title(title)
                 site_title_tag = f"{_short} | LikaVal Ceramics"
-                meta_desc      = f"{_short}. Handmade ceramic art from Petah Tikva, Israel. {description[:100]}"
+                meta_desc      = _meta_desc(f"{_short}. Handmade ceramic art from Petah Tikva, Israel. {description}")
                 og_locale      = "en_US"
                 catalog_label  = "Catalog"
                 craft_note     = "Handmade · One of a kind"
@@ -154,7 +173,7 @@ class GitHubConnector(BaseConnector):
                 site_name      = "Лика Вал | Керамика"
                 _short         = _seo_title(title)
                 site_title_tag = f"{_short} | Лика Вал · Керамика"
-                meta_desc      = f"{_short} — авторская керамика из Петах-Тиквы. {description[:110]}"
+                meta_desc      = _meta_desc(f"{_short} — авторская керамика из Петах-Тиквы. {description}")
                 og_locale      = "ru_RU"
                 catalog_label  = "Каталог"
                 craft_note     = "Ручная работа · Единственный экземпляр"
@@ -214,7 +233,9 @@ class GitHubConnector(BaseConnector):
                 {
                     "@context": "https://schema.org",
                     "@type": "Product",
-                    "name": title,
+                    "name": _plain(title),
+                    "sku": folder,
+                    "url": canonical_url,
                     "description": description[:200],
                     "image": og_image_url,
                     "brand": {"@type": "Brand", "name": "Лика Вал / Soul Ceramics"},
