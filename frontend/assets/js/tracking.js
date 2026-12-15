@@ -31,6 +31,12 @@
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
     var href = a.getAttribute('href');
+    if (/etsy\.com\//.test(href)) {
+      // Outbound to the Etsy checkout: measured, but not a lead conversion for bidding.
+      gtag('event', 'etsy_click', { link_url: href });
+      fbq('trackCustom', 'EtsyClick');
+      return;
+    }
     var method = /^tel:/.test(href) ? 'phone'
       : /wa\.me|whatsapp\.com/.test(href) ? 'whatsapp' : null;
     if (!method) return;

@@ -1,0 +1,7 @@
+# Etsy listing IDs for products listed on Etsy, keyed by product folder.
+# Keys must stay quoted: YAML reads 20260921_350 as the integer 20260921350.
+# The generator links product pages to these listings; an etsy_listing_id saved
+# by the Etsy connector in state takes precedence.
+"20260919_250": 4580494322  # Ceramic fish wall decor
+"20260919_350": 4580485452  # Wild red pomegranate
+"20260921_350": 4580483813  # Horse with daisies

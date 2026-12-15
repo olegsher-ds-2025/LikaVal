@@ -13,6 +13,7 @@ from html import escape
 from pathlib import Path
 
 import git
+import yaml
 
 from backend.generate_sitemap import build_sitemap
 from backend.src.config import CONFIG
@@ -21,6 +22,8 @@ from backend.src.connectors.base import BaseConnector
 logger = logging.getLogger(__name__)
 
 SITE_BASE = "https://www.likaval.com"
+ETSY_SHOP = "https://www.etsy.com/shop/LVSoulCeramics"
+_ETSY_LISTINGS_FILE = Path(__file__).resolve().parents[3] / "config" / "etsy_listings.yaml"
 
 
 _EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]")
@@ -36,6 +39,12 @@ def _meta_desc(text: str, max_chars: int = 155) -> str:
     if len(text) <= max_chars:
         return text
     return text[:max_chars].rsplit(" ", 1)[0].rstrip(".,;:—–") + "…"
+
+
+def _etsy_listings() -> dict:
+    if not _ETSY_LISTINGS_FILE.exists():
+        return {}
+    return {str(k): v for k, v in (yaml.safe_load(_ETSY_LISTINGS_FILE.read_text()) or {}).items()}
 
 
 def _seo_title(title: str, max_chars: int = 48) -> str:
@@ -211,13 +220,18 @@ class GitHubConnector(BaseConnector):
                 "%20%D1%82%D0%B2%D0%BE%D1%80%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B5"
             )
             _wa_href = f"https://wa.me/972545308681?text={_wa_msg}" if lang == "ru" else "mailto:info@likaval.com"
-            action_html = (
-                f'<a href="{btn_sold_href}" class="btn-primary disabled">{btn_sold}</a>'
-                if is_sold else
-                f'<a href="{_wa_href}" class="btn-primary" target="_blank" rel="noopener">{btn_available}</a>\n'
-                f'<a href="https://www.etsy.com/shop/LVSoulCeramics" class="btn-secondary"'
-                f' target="_blank" rel="noopener">{btn_etsy}</a>'
-            )
+            listing_id = product.get("published", {}).get("etsy_listing_id") or _etsy_listings().get(folder)
+            etsy_href = f"https://www.etsy.com/listing/{listing_id}" if listing_id else ETSY_SHOP
+            def btn(href, kind, label):
+                return f'<a href="{href}" class="btn-{kind}" target="_blank" rel="noopener">{label}</a>'
+
+            if is_sold:
+                action_html = f'<a href="{btn_sold_href}" class="btn-primary disabled">{btn_sold}</a>'
+            elif lang == "en" and listing_id:
+                # English visitors are mostly abroad: Etsy gives them a real checkout.
+                action_html = btn(etsy_href, "primary", "Buy on Etsy") + "\n" + btn(_wa_href, "secondary", btn_available)
+            else:
+                action_html = btn(_wa_href, "primary", btn_available) + "\n" + btn(etsy_href, "secondary", btn_etsy)
             tags_html  = "".join(f'<span class="product-tag">{t}</span>' for t in tags)
             hicon1, hstrong1, hp1 = highlight_1
             hicon2, hstrong2, hp2 = highlight_2
